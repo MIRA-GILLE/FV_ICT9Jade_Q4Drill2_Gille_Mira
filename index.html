@@ -11,21 +11,21 @@
 <style>
 
 body{
-background: linear-gradient(90deg,#2d43cf,#5587ce);
+background: linear-gradient(90deg,#1a5ecc,#61aee4);
 font-family: Arial;
 color:white;
 }
 
 .box{
-width:800px;
-background:#2f88e2;
-padding:50px;
-border-radius:60px;
+width:400px;
+background:#368dd9;
+padding:30px;
+border-radius:20px;
 margin:auto;
 margin-top:80px;
 }
 
-.title{     
+.title{
 color:#ffffff;
 }
 
@@ -41,6 +41,7 @@ color:#ffffff;
 
 <details ontoggle="showInstruction()">
 <summary>Instructions:</summary>
+
 <p>
 Input the temperature (°C) and humidity (%), then click Check to see the heat index and its status.
 </p>
@@ -59,7 +60,7 @@ Input the temperature (°C) and humidity (%), then click Check to see the heat i
 
 <br>
 
-<button class="btn btn-warning" onclick="checkHeat()">Check</button>
+<button class="btn btn-dark" onclick="checkHeat()">Check</button>
 
 </div>
 
@@ -67,15 +68,17 @@ Input the temperature (°C) and humidity (%), then click Check to see the heat i
 <script>
 
 function showInstruction(){
-console.log("Instruction opened!");
+console.log("Instruction opened");
 }
 
 function checkHeat(){
 
-let temp = parseFloat(document.getElementById("temp").value);
-let humidity = parseFloat(document.getElementById("humidity").value);
-}
+let temp, humidity, HI, status;
+temp = parseFloat(document.getElementById("temp").value);
+humidity = parseFloat(document.getElementById("humid").value);
+HI = temp + (0.33 * humidity) - 4;
 
+status = "";
 
 switch (true) {
 
@@ -101,18 +104,13 @@ switch (true) {
 
     default:
         status = "Unknown Condition";
-
 }
 
-{
-alert("Heat Index: " + HI.toFixed(2) + "°C\nStatus: " + status);
-}
+alert("Heat Index: " + HI + "°C Status: " + status); 
 
+}
 
 </script>
 
-</body>
-</html>
-    
 </body>
 </html>
